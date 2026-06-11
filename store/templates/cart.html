@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Shopping Cart</title>
+</head>
+<body>
+
+<h1>Shopping Cart</h1>
+
+{% for item in cart_items %}
+    <div>
+        <h2>{{ item.name }}</h2>
+        <p>₹{{ item.price }}</p>
+    </div>
+{% empty %}
+    <p>Your cart is empty.</p>
+{% endfor %}
+
+<br>
+
+<a href="/place-order/">
+    <button>Place Order</button>
+</a>
+
+<br><br>
+
+<a href="/">Continue Shopping</a>
+
+</body>
+</html> 

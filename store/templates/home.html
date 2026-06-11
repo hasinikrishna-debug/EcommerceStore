@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>My E-Commerce Store</title>
+    <style>
+        body{
+            font-family: Arial, sans-serif;
+            background:#f4f4f4;
+            margin:20px;
+        }
+
+        h1{
+            text-align:center;
+        }
+
+        .product{
+            background:white;
+            width:300px;
+            padding:15px;
+            margin:20px auto;
+            border-radius:10px;
+            box-shadow:0 0 10px rgba(0,0,0,0.2);
+            text-align:center;
+        }
+
+        img{
+            width:200px;
+            height:200px;
+            object-fit:cover;
+        }
+
+        button{
+            background:#007bff;
+            color:white;
+            border:none;
+            padding:10px;
+            border-radius:5px;
+            cursor:pointer;
+        }
+    </style>
+</head>
+<body>
+
+<h1>My E-Commerce Store</h1>
+
+{% for product in products %}
+<div class="product">
+    <h2>{{ product.name }}</h2>
+
+    <img src="{{ product.image }}">
+
+    <p>{{ product.description }}</p>
+
+    <h3>₹{{ product.price }}</h3>
+
+    <a href="/product/{{ product.id }}/">
+        <button>View Details</button>
+    </a>
+</div>
+{% endfor %}
+
+</body>
+</html> 
